@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>P&oacute;s-Gradua&ccedil;&atilde;o — Altis Lisboa</title>
+<meta name="description" content="Pós-Graduação em Saúde Mental Integrativa e Psicanálise — A formação que une profundidade teórica, sensibilidade clínica e abordagens modernas. Altis Lisboa." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+
+<style>
+/* =====================================================
+   FONT FACE — RIZOMA
+   ===================================================== */
+@font-face {
+  font-family: 'Rizoma';
+  src: url('./identidade-visual/tipografia-titulos/RizomaM-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =====================================================
+   DESIGN TOKENS — ALTIS LISBOA
+   ===================================================== */
+:root {
+  --verde:        #10281B;
+  --verde-card:   #162e22;
+  --verde-mid:    #1c3829;
+  --cream:        #FBF7EE;
+  --cream-70:     rgba(251, 247, 238, 0.70);
+  --cream-60:     rgba(251, 247, 238, 0.60);
+  --cream-50:     rgba(251, 247, 238, 0.50);
+  --cream-20:     rgba(251, 247, 238, 0.20);
+  --amber:        #A4721C;
+  --amber-light:  #C08930;
+  --text-dark:    #1A1A1A;
+  --muted:        #6B6B5E;
+  --muted-dark:   rgba(251, 247, 238, 0.55);
+
+  --font-rizoma:  'Rizoma', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+
+  --nav-h:        72px;
+}
+
+/* =====================================================
+   RESET
+   ===================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+
+/* =====================================================
+   UTILITY
+   ===================================================== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Fade-in via Intersection Observer */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+.reveal-delay-5 { transition-delay: 0.6s; }
+.reveal-delay-6 { transition-delay: 0.7s; }
+
+/* =====================================================
+   NAVIGATION — 72px fixed
+   ===================================================== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.nav.scrolled {
+  background-color: var(--verde);
+  box-shadow: 0 1px 0 rgba(251, 247, 238, 0.07);
+}
+
+.nav__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav__logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav__logo svg {
+  height: 30px;
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav__links a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 238, 0.70);
+  transition: color 0.2s;
+}
+
+.nav__links a:hover { color: var(--cream); }
+
+/* Hamburger */
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.nav__hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background-color: var(--cream);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Mobile drawer — slides in from right */
+.nav__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  z-index: 1100;
+  background-color: var(--verde);
+  box-shadow: -2px 0 24px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  padding: 88px 40px 48px;
+  gap: 0;
+  transform: translateX(100%);
+  transition: transform 0.38s var(--ease);
+}
+
+.nav__drawer.open { transform: translateX(0); }
+
+.nav__drawer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nav__drawer-close svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--cream-70);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.nav__drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(251,247,238,0.1);
+}
+
+.nav__drawer-links li {
+  border-bottom: 1px solid rgba(251,247,238,0.08);
+}
+
+.nav__drawer-links a {
+  display: block;
+  padding: 18px 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream-70);
+  transition: color 0.2s;
+}
+
+.nav__drawer-links a:hover { color: var(--cream); }
+
+/* Overlay */
+.nav__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.nav__overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================================================
+   PROGRAMA HERO — SPLIT LAYOUT
+   ===================================================== */
+
+/* Breadcrumb */
+.breadcrumb {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.breadcrumb:hover { color: var(--verde); }
+
+/* Badge */
+.programa-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--verde);
+  background: var(--amber);
+  padding: 5px 14px;
+  margin-bottom: 20px;
+}
+
+/* Hero split */
+.programa-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - var(--nav-h));
+  margin-top: var(--nav-h);
+}
+
+.programa-hero__visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.programa-hero__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.programa-hero__content {
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 72px;
+}
+
+.programa-hero__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 400;
+  color: var(--verde);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.programa-hero__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.programa-hero__divider {
+  width: 56px;
+  height: 2px;
+  background: var(--amber);
+  margin-bottom: 28px;
+}
+
+.programa-hero__desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
+  color: #3D3D35;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.programa-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.programa-hero__tag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid rgba(16,40,27,0.25);
+  padding: 5px 12px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--verde);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  text-decoration: none;
+  transition: background 0.3s var(--ease);
+  align-self: flex-start;
+}
+.btn-primary:hover { background: var(--verde-card); }
+
+/* =====================================================
+   FOOTER PRINCIPAL
+   ===================================================== */
+.footer-main {
+  background: #2D2D2D;
+  padding: 56px 0 24px;
+  margin-top: auto;
+}
+.footer-main__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-main__col-title {
+  font-family: var(--font-body); font-size: 11px; font-weight: 400;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(251,247,238,0.45); margin-bottom: 24px;
+}
+.footer-main__col ul { display: flex; flex-direction: column; gap: 16px; }
+.footer-main__col ul a {
+  font-family: var(--font-body); font-size: 15px;
+  color: rgba(251,247,238,0.7); transition: color 0.2s;
+}
+.footer-main__col ul a:hover { color: #FBF7EE; }
+.footer-main__brand-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32px 0; border-top: 1px solid rgba(251,247,238,0.08);
+}
+.footer-main__socials { display: flex; gap: 12px; align-items: center; }
+.footer-main__social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(251,247,238,0.5); transition: color 0.2s;
+}
+.footer-main__social-link:hover { color: #FBF7EE; }
+.footer-main__social-link svg {
+  width: 18px; height: 18px; stroke: currentColor; fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.footer-main__bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 20px; border-top: 1px solid rgba(251,247,238,0.06);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-main__copy {
+  font-family: var(--font-body); font-size: 12px;
+  color: rgba(251,247,238,0.4); letter-spacing: 0.02em;
+}
+.footer-main__ana-link {
+  font-family: var(--font-body); font-size: 12px;
+  color: rgba(251,247,238,0.4); letter-spacing: 0.06em; transition: color 0.2s;
+}
+.footer-main__ana-link:hover { color: #A4721C; }
+
+/* =====================================================
+   SCROLL TO TOP
+   ===================================================== */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  background-color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 500;
+  transform: translateY(10px);
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--cream);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =====================================================
+   RESPONSIVE — TABLET
+   ===================================================== */
+@media (max-width: 1024px) {
+  .nav__links { display: none; }
+  .nav__hamburger { display: flex; }
+
+  .programa-hero__content {
+    padding: 64px 48px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+   ===================================================== */
+@media (max-width: 768px) {
+  .programa-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .programa-hero__visual {
+    height: 320px;
+  }
+  .programa-hero__content {
+    padding: 48px 28px 64px;
+  }
+
+  .footer-main__top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-main__brand-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="visually-hidden">Pular para o conte&uacute;do principal</a>
+
+<!-- =====================================================
+     NAV
+     ===================================================== -->
+<nav class="nav scrolled" id="nav" role="navigation" aria-label="Navega&ccedil;&atilde;o principal">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="Altis Lisboa &mdash; P&aacute;gina inicial">
+      <img src="identidade-visual/logo/light/logo-horizontal.svg" alt="Altis Lisboa" style="height:30px;width:auto;" />
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="index.html#programas">Programas</a></li>
+      <li><a href="index.html#metodologia">Metodologia</a></li>
+      <li><a href="index.html#para-quem">Para quem</a></li>
+      <li><a href="index.html#terapeutas">Terapeutas</a></li>
+    </ul>
+    <button class="nav__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Overlay -->
+<div class="nav__overlay" id="overlay" aria-hidden="true"></div>
+
+<!-- Mobile Drawer -->
+<div class="nav__drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu de navega&ccedil;&atilde;o">
+  <button class="nav__drawer-close" id="drawerClose" aria-label="Fechar menu">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <ul class="nav__drawer-links" role="list">
+    <li><a href="index.html#programas" data-drawer-link>Programas</a></li>
+    <li><a href="index.html#metodologia" data-drawer-link>Metodologia</a></li>
+    <li><a href="index.html#para-quem" data-drawer-link>Para quem</a></li>
+    <li><a href="index.html#terapeutas" data-drawer-link>Terapeutas</a></li>
+  </ul>
+</div>
+
+<!-- =====================================================
+     MAIN
+     ===================================================== -->
+<main id="main-content">
+
+  <section class="programa-hero" aria-label="P&oacute;s-Gradua&ccedil;&atilde;o em Sa&uacute;de Mental Integrativa e Psican&aacute;lise">
+
+    <!-- Coluna esquerda: imagem -->
+    <div class="programa-hero__visual">
+      <img
+        src="./programas/imagens-programas/pos-graduacao.jpg"
+        alt="P&oacute;s-Gradua&ccedil;&atilde;o em Sa&uacute;de Mental Integrativa e Psican&aacute;lise — Altis Lisboa"
+      />
+    </div>
+
+    <!-- Coluna direita: conteúdo -->
+    <div class="programa-hero__content">
+      <a href="index.html#programas" class="breadcrumb">&larr; Voltar para programas</a>
+      <span class="programa-badge">P&Oacute;S</span>
+      <h1 class="programa-hero__title">P&oacute;s-Gradua&ccedil;&atilde;o em Sa&uacute;de Mental Integrativa e Psican&aacute;lise</h1>
+      <p class="programa-hero__tagline">A forma&ccedil;&atilde;o que une profundidade te&oacute;rica, sensibilidade cl&iacute;nica e abordagens modernas</p>
+      <div class="programa-hero__divider" aria-hidden="true"></div>
+      <div class="programa-hero__desc">
+        <p>Uma p&oacute;s-gradua&ccedil;&atilde;o que parte da escuta psicanal&iacute;tica e integra neuroci&ecirc;ncia, psicossom&aacute;tica, espiritualidade e vis&atilde;o sist&ecirc;mica. Uma forma&ccedil;&atilde;o para quem quer compreender o sujeito em sua totalidade.</p>
+        <p>100% online, com aulas gravadas e supervis&atilde;o cl&iacute;nica ao vivo mensal. Voc&ecirc; aprende no seu ritmo, com acompanhamento real de quem entende o campo.</p>
+        <p>Dura&ccedil;&atilde;o de 12 a 18 meses, com certifica&ccedil;&atilde;o reconhecida pelo MEC. A conclus&atilde;o &eacute; feita por artigo de final de curso.</p>
+      </div>
+      <div class="programa-hero__tags" aria-label="Caracter&iacute;sticas do programa">
+        <span class="programa-hero__tag">100% Online</span>
+        <span class="programa-hero__tag">12&ndash;18 meses</span>
+        <span class="programa-hero__tag">Reconhecida MEC</span>
+      </div>
+      <a
+        href="https://altislisboa.com.br/pos-graduacao/"
+        class="btn-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver programa completo da P&oacute;s-Gradua&ccedil;&atilde;o (abre em nova aba)"
+      >Ver programa completo &rarr;</a>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+<footer class="footer-main" role="contentinfo">
+  <div class="container">
+    <div class="footer-main__top">
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Programas</p>
+        <ul role="list">
+          <li><a href="programa-ons.html">O Novo Sistema</a></li>
+          <li><a href="programa-nr1.html">A Nova NR-01</a></li>
+          <li><a href="programa-pos.html">P&oacute;s-Gradua&ccedil;&atilde;o</a></li>
+          <li><a href="programa-onf.html">O Novo Futuro</a></li>
+        </ul>
+      </div>
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Institui&ccedil;&atilde;o</p>
+        <ul role="list">
+          <li><a href="index.html#metodologia">Metodologia</a></li>
+          <li><a href="index.html#para-quem">Para quem &eacute;</a></li>
+          <li><a href="index.html">Sobre a Altis</a></li>
+        </ul>
+      </div>
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Contato</p>
+        <ul role="list">
+          <li><a href="#">Imprensa</a></li>
+          <li><a href="https://ana-lisboa.com.br" target="_blank" rel="noopener">Ana Lisboa &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-main__brand-row">
+      <a href="index.html" aria-label="Altis Lisboa &mdash; P&aacute;gina inicial">
+        <img src="identidade-visual/logo/light/logo-horizontal.svg" alt="Altis Lisboa" style="height:26px;width:auto;" />
+      </a>
+      <div class="footer-main__socials" aria-label="Redes sociais">
+        <span style="font-family:var(--font-body);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(251,247,238,0.5);margin-right:4px;">Siga</span>
+        <a href="https://instagram.com/altislisboa" class="footer-main__social-link" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/grupo-altis-lisboa/posts/?feedView=all" class="footer-main__social-link" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-main__bottom">
+      <p class="footer-main__copy">&copy; 2026 Altis Lisboa. Todos os direitos reservados.</p>
+      <a href="https://ana-lisboa.com.br" class="footer-main__ana-link" target="_blank" rel="noopener">Ana Lisboa &rarr;</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<script>
+(function () {
+  'use strict';
+
+  var nav = document.getElementById('nav');
+  var scrollTopBtn = document.getElementById('scrollTop');
+
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var hamburger   = document.getElementById('hamburger');
+  var drawer      = document.getElementById('drawer');
+  var overlay     = document.getElementById('overlay');
+  var drawerClose = document.getElementById('drawerClose');
+  var isOpen = false;
+
+  function openDrawer() {
+    isOpen = true;
+    drawer.classList.add('open');
+    overlay.classList.add('visible');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Fechar menu');
+    document.body.style.overflow = 'hidden';
+    var spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+  }
+
+  function closeDrawer() {
+    isOpen = false;
+    drawer.classList.remove('open');
+    overlay.classList.remove('visible');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Abrir menu');
+    document.body.style.overflow = '';
+    var spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+
+  hamburger.addEventListener('click', function () { isOpen ? closeDrawer() : openDrawer(); });
+  drawerClose.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('[data-drawer-link]').forEach(function (link) { link.addEventListener('click', closeDrawer); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) closeDrawer(); });
+
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced) {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.style.transition = 'none';
+      el.classList.add('visible');
+    });
+  } else if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      if (href === '#') return;
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        var top = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

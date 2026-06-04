@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Altis Lisboa — Formação em Saúde Mental Aplicada</title>
+<meta name="description" content="O Altis forma profissionais e líderes para operar sistemas humanos complexos com clareza, ética e maturidade. Formação em Saúde Mental Aplicada." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+
+<style>
+/* =====================================================
+   FONT FACE — RIZOMA
+   ===================================================== */
+@font-face {
+  font-family: 'Rizoma';
+  src: url('./identidade-visual/tipografia-titulos/RizomaM-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =====================================================
+   DESIGN TOKENS — ALTIS LISBOA
+   ===================================================== */
+:root {
+  --verde:        #10281B;
+  --verde-card:   #162e22;
+  --verde-mid:    #1c3829;
+  --cream:        #FBF7EE;
+  --cream-70:     rgba(251, 247, 238, 0.70);
+  --cream-60:     rgba(251, 247, 238, 0.60);
+  --cream-50:     rgba(251, 247, 238, 0.50);
+  --cream-20:     rgba(251, 247, 238, 0.20);
+  --amber:        #A4721C;
+  --amber-light:  #C08930;
+  --text-dark:    #1A1A1A;
+  --muted:        #6B6B5E;
+  --muted-dark:   rgba(251, 247, 238, 0.55);
+
+  --font-rizoma:  'Rizoma', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+
+  --nav-h:        72px;
+}
+
+/* =====================================================
+   RESET
+   ===================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--verde);
+  color: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+
+/* =====================================================
+   UTILITY
+   ===================================================== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Fade-in via Intersection Observer */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* =====================================================
+   NAVIGATION — 72px fixed
+   ===================================================== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.nav.scrolled {
+  background-color: var(--verde);
+  box-shadow: 0 1px 0 rgba(251, 247, 238, 0.07);
+}
+
+.nav__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav__logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav__logo svg {
+  height: 30px;
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav__links a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 238, 0.70);
+  transition: color 0.2s;
+}
+
+.nav__links a:hover { color: var(--cream); }
+
+.nav__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background-color: var(--amber);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  transition: background-color 0.25s var(--ease);
+}
+
+.nav__cta:hover { background-color: var(--amber-light); }
+
+/* Hamburger */
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.nav__hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background-color: var(--cream);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Mobile drawer — slides in from right */
+.nav__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  z-index: 1100;
+  background-color: var(--verde);
+  box-shadow: -2px 0 24px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  padding: 88px 40px 48px;
+  gap: 0;
+  transform: translateX(100%);
+  transition: transform 0.38s var(--ease);
+}
+
+.nav__drawer.open { transform: translateX(0); }
+
+.nav__drawer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nav__drawer-close svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--cream-70);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.nav__drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(251,247,238,0.1);
+}
+
+.nav__drawer-links li {
+  border-bottom: 1px solid rgba(251,247,238,0.08);
+}
+
+.nav__drawer-links a {
+  display: block;
+  padding: 18px 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream-70);
+  transition: color 0.2s;
+}
+
+.nav__drawer-links a:hover { color: var(--cream); }
+
+.nav__drawer .nav__cta {
+  margin-top: 32px;
+  justify-content: center;
+  padding: 14px 24px;
+  font-size: 14px;
+}
+
+/* Overlay */
+.nav__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.nav__overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================================================
+   VIDEO HERO — fullscreen
+   ===================================================== */
+.video-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--verde);
+}
+.video-hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-hero__sound {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10;
+  background: rgba(16, 40, 27, 0.55);
+  border: 1px solid rgba(251, 247, 238, 0.25);
+  color: #FBF7EE;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.video-hero__sound:hover {
+  background: rgba(164, 114, 28, 0.7);
+  border-color: rgba(164, 114, 28, 0.6);
+}
+.video-hero__sound svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.video-hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--cream);
+  opacity: 0.55;
+}
+.video-hero__scroll svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* =====================================================
+   HERO — 100vh, centered
+   ===================================================== */
+.hero {
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--verde);
+  background-image: url('imagem-segunda-dobra.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark overlay to keep text readable over the image */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 40, 27, 0.62);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 840px;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.hero__supertitle {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 32px;
+}
+
+.hero__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(40px, 5.5vw, 68px);
+  font-weight: 400;
+  line-height: 1.07;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+.hero__divider {
+  width: 60px;
+  height: 2px;
+  background-color: var(--amber);
+  margin: 0 auto 28px;
+}
+
+.hero__subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.9vw, 22px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--cream-70);
+  max-width: 600px;
+  margin-bottom: 52px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Scroll indicator */
+.hero__scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--cream-50);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+
+.hero__scroll svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--cream-50);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 28px;
+  background-color: var(--amber);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  transition: background-color 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.btn-primary:hover {
+  background-color: var(--amber-light);
+  transform: translateX(2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: 1.5px solid rgba(251, 247, 238, 0.4);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--cream-70);
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.btn-outline:hover {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--cream-70);
+  padding: 4px 0;
+  transition: color 0.2s, gap 0.2s var(--ease);
+}
+
+.btn-text:hover { color: var(--cream); gap: 12px; }
+
+/* =====================================================
+   SECTION LABELS (reusable)
+   ===================================================== */
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 16px;
+}
+
+/* =====================================================
+   SECTION: O PROBLEMA — dark green stripe
+   ===================================================== */
+.section-problema {
+  background-color: var(--verde);
+  padding: 48px 0;
+}
+
+.section-problema__header {
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+
+.section-problema__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(30px, 3.8vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.section-problema__text {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(251, 247, 238, 0.65);
+  max-width: 580px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background-color: rgba(251, 247, 238, 0.15);
+}
+
+.stat-block {
+  background-color: var(--verde);
+  padding: 32px 32px;
+}
+
+.stat-block__number {
+  font-family: var(--font-rizoma);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.stat-block__desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(251, 247, 238, 0.7);
+  max-width: 200px;
+}
+
+/* =====================================================
+   SECTION: O QUE FAZEMOS — verde escuro
+   ===================================================== */
+.section-o-que {
+  background-color: var(--cream);
+  padding: 100px 0 0 0;
+}
+
+.section-o-que__header {
+  margin-bottom: 64px;
+}
+
+.section-o-que__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--verde);
+  max-width: 520px;
+}
+
+.programas-header .section-o-que__title {
+  color: var(--cream);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background-color: rgba(16, 40, 27, 0.08);
+}
+
+.feature-card {
+  background-color: #FBF7EE;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.feature-card:hover {
+  background-color: #f0ebe0;
+  border-bottom-color: var(--amber);
+}
+
+.feature-card__label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 400;
+}
+
+.feature-card__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 400;
+  color: var(--verde);
+  line-height: 1.2;
+}
+
+.feature-card__desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(16, 40, 27, 0.7);
+}
+
+/* =====================================================
+   PROGRAMAS: cards dos cursos — flip 3D
+   ===================================================== */
+.programas-header {
+  background: var(--verde);
+  padding: 64px max(40px, calc((100vw - 1280px) / 2 + 40px)) 48px;
+  margin: 0;
+  border-top: none;
+}
+
+/* Wrapper do carrossel */
+.programas-carousel {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  margin-left: calc(-1 * ((100vw - 100%) / 2));
+}
+
+/* Grid vira track horizontal do carrossel */
+.programas-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  /* Ocultar scrollbar visual */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.programas-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Wrapper externo (link) ── */
+.programa-card {
+  /* Proporção nativa das imagens: 642×461px */
+  aspect-ratio: 642 / 461;
+  /* Flex: não encolhe, largura = 1/4 do container menos os gaps */
+  flex: 0 0 calc(25% - 1.5px);
+  scroll-snap-align: start;
+  /* Manter perspective para o flip */
+  perspective: 1200px;
+  /* Remover display:block anterior se existir */
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Botões de navegação */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  background: rgba(16, 40, 27, 0.85);
+  border: 1px solid rgba(164, 114, 28, 0.4);
+  color: #FBF7EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  font-family: inherit;
+}
+.carousel-btn:hover {
+  background: rgba(164, 114, 28, 0.9);
+  border-color: var(--amber);
+}
+.carousel-btn svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+.carousel-btn--prev { left: 8px; }
+.carousel-btn--next { right: 8px; }
+
+/* Esconder setas quando não necessário (desktop com 4 cards visíveis) */
+@media (min-width: 1024px) {
+  .carousel-btn { display: none; }
+}
+
+/* Dots */
+.carousel-dots {
+  display: none; /* visível apenas no mobile */
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(251, 247, 238, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+.carousel-dot--active {
+  background: var(--amber);
+  transform: scale(1.2);
+}
+
+/* ── Inner: superfície que rotaciona ── */
+.programa-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  /* A transição é no inner, não no wrapper */
+}
+
+/* Hover desktop: flip */
+@media (hover: hover) {
+  .programa-card:hover .programa-card__inner {
+    transform: rotateY(180deg);
+  }
+  /* Sinal visual de interatividade antes do flip: borda amber fina */
+  .programa-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .programa-card:hover::before {
+    border-color: var(--amber);
+  }
+}
+
+/* ── Faces: frente e verso ── */
+.programa-card__front,
+.programa-card__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* ── FRENTE: imagem ── */
+.programa-card__front {
+  background: var(--verde);
+}
+
+.programa-card__front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ken Burns sutil no hover da frente */
+@media (hover: hover) {
+  .programa-card:hover .programa-card__front img {
+    transform: scale(1.04);
+  }
+}
+
+/* Overlay gradiente escuro na parte inferior da frente */
+.programa-card__front-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Label de identificação na frente (sempre visível) */
+.programa-card__front-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.programa-card__front-name {
+  font-family: var(--font-rizoma);
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 400;
+  color: #FBF7EE;
+  line-height: 1.15;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* ── VERSO: conteúdo ── */
+.programa-card__back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 36px;
+  /* borda amber na base */
+  border-bottom: 2px solid var(--amber);
+}
+
+/* Cores de fundo únicas por programa */
+.programa-card--ons .programa-card__back  { background-color: #19372D; }
+.programa-card--nr1 .programa-card__back  { background-color: #0B1E2D; }
+.programa-card--pos .programa-card__back  { background-color: #000000; }
+.programa-card--onf .programa-card__back  { background-color: #000E2D; }
+
+/* ── Elementos do verso ── */
+.programa-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.programa-card__badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--verde);
+  background-color: var(--amber);
+  padding: 5px 12px;
+}
+
+.programa-card__arrow {
+  color: var(--amber);
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.programa-card__name {
+  font-family: var(--font-rizoma);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+  color: #FBF7EE;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.programa-card__tagline {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(251, 247, 238, 0.62);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.programa-card__desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(251, 247, 238, 0.72);
+  flex: 1;
+  margin-bottom: 24px;
+}
+
+.programa-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.programa-tag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 238, 0.5);
+  border: 1px solid rgba(251, 247, 238, 0.18);
+  padding: 4px 10px;
+}
+
+/* ── MOBILE: sem flip, navega direto no tap ── */
+@media (hover: none) {
+  .programa-card {
+    aspect-ratio: auto;
+    /* No mobile: mostra a frente normalmente e navega direto no tap */
+  }
+  .programa-card__inner {
+    /* No mobile: sem rotação, frente sempre visível */
+    transition: none;
+  }
+  .programa-card__back {
+    /* Esconde o verso no mobile — usuário navega direto no tap */
+    display: none;
+  }
+  .programa-card__front {
+    position: relative;
+    inset: auto;
+    height: 280px;
+  }
+}
+
+/* ── Acessibilidade: reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .programa-card__inner {
+    transition: none;
+  }
+  .programa-card__front img {
+    transition: none;
+  }
+  /* Sem flip: mostra verso direto ao focar */
+  .programa-card:hover .programa-card__inner,
+  .programa-card:focus-within .programa-card__inner {
+    transform: none;
+  }
+  /* Em vez disso, faz fade overlay no hover */
+  .programa-card:hover .programa-card__front-overlay {
+    background: rgba(0,0,0,0.55);
+  }
+}
+
+/* ── Focus-within: acessibilidade teclado ── */
+@media (hover: hover) {
+  .programa-card:focus-within .programa-card__inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* ── RESPONSIVO TABLET: 2 cards visíveis ── */
+@media (max-width: 1023px) {
+  .programa-card {
+    flex: 0 0 calc(50% - 1px);
+  }
+  .carousel-btn { display: flex; }
+}
+
+/* ── RESPONSIVO MOBILE: 1 card visível ── */
+@media (max-width: 640px) {
+  .programa-card {
+    flex: 0 0 100%;
+  }
+  .carousel-btn { display: flex; }
+  .carousel-dots { display: flex; }
+  .programas-header {
+    padding: 48px 24px 40px;
+  }
+  .programa-card__back {
+    padding: 32px 24px;
+  }
+}
+
+/* =====================================================
+   SECTION: PARA QUEM — off-white
+   ===================================================== */
+.section-para-quem {
+  background-color: var(--cream);
+  padding: 100px 0;
+}
+
+.para-quem__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: stretch;
+}
+
+.para-quem__left .section-label { color: var(--amber); }
+
+.para-quem__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-dark);
+  margin-bottom: 36px;
+}
+
+.perfis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(16,40,27,0.1);
+}
+
+.perfil-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(16,40,27,0.08);
+}
+
+.perfil-item::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--amber);
+  flex-shrink: 0;
+}
+
+.perfil-item span {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-dark);
+  letter-spacing: 0.02em;
+}
+
+.para-quem__quote {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 48px 48px 52px;
+  background-color: var(--verde);
+}
+
+.para-quem__quote::before {
+  content: '\201C';
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  color: var(--amber);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.para-quem__quote p {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--cream);
+}
+
+.para-quem__right {
+  position: relative;
+}
+.para-quem__image {
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+  height: 100%;
+}
+.para-quem__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* =====================================================
+   SECTION: METODOLOGIA — verde escuro
+   ===================================================== */
+.section-metodologia {
+  background-color: var(--verde);
+  padding: 100px 0;
+}
+
+.section-metodologia__header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-metodologia__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--cream);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.metodologia-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background-color: rgba(251, 247, 238, 0.07);
+}
+
+.metodologia-col {
+  background-color: var(--verde-card);
+  padding: 56px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.metodologia-col__num {
+  font-family: var(--font-rizoma);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--amber);
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.metodologia-col__title {
+  font-family: var(--font-rizoma);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.metodologia-col__desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted-dark);
+}
+
+/* =====================================================
+   SECTION: PROFESSORES
+   ===================================================== */
+.section-professores {
+  background-color: var(--cream);
+  overflow: hidden;
+}
+.professores-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  min-height: 580px;
+}
+.professores-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.professores-fotos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.professores-texto {
+  padding: clamp(3rem, 5vw, 5rem) clamp(2.5rem, 4vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.professores-titulo {
+  font-family: var(--font-rizoma);
+  font-size: clamp(1.5rem, 2vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.professores-divider {
+  width: 56px;
+  height: 1px;
+  background: var(--text-dark);
+  margin-bottom: 2rem;
+  opacity: 0.4;
+}
+.professores-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 1vw, 1rem);
+  color: var(--text-dark);
+  line-height: 1.75;
+  margin-bottom: 3rem;
+}
+.professores-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: gap 0.25s ease;
+}
+.professores-cta:hover { gap: 0.875rem; }
+@media (max-width: 768px) {
+  .professores-grid { grid-template-columns: 1fr; }
+  .professores-fotos { grid-template-columns: repeat(3, 1fr); min-height: 260px; }
+  .professores-texto { padding: 2.5rem 1.5rem; }
+}
+
+/* =====================================================
+   SECTION: NUMEROS — off-white
+   ===================================================== */
+.section-numeros {
+  background-color: var(--cream);
+  padding: 100px 0;
+}
+
+.numeros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: rgba(16,40,27,0.1);
+}
+
+.numero-item {
+  background-color: var(--cream);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.numero-item__value {
+  font-family: var(--font-rizoma);
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 400;
+  color: var(--amber);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.numero-item__label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* =====================================================
+   SECTION: CTA — verde escuro
+   ===================================================== */
+.section-cta {
+  background-color: var(--verde);
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(164,114,28,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.section-cta__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.section-cta__title {
+  font-family: var(--font-rizoma);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.section-cta__sub {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cream-70);
+  margin-bottom: 48px;
+}
+
+.section-cta__secondary {
+  margin-top: 24px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--cream-60);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.section-cta__secondary:hover { color: var(--cream); }
+
+/* =====================================================
+   FOOTER PRINCIPAL
+   ===================================================== */
+.footer-main {
+  background: #2D2D2D;
+  padding: 56px 0 24px;
+  margin-top: auto;
+}
+.footer-main__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-main__col-title {
+  font-family: var(--font-body); font-size: 11px; font-weight: 400;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(251,247,238,0.45); margin-bottom: 24px;
+}
+.footer-main__col ul { display: flex; flex-direction: column; gap: 16px; }
+.footer-main__col ul a {
+  font-family: var(--font-body); font-size: 15px;
+  color: rgba(251,247,238,0.7); transition: color 0.2s;
+}
+.footer-main__col ul a:hover { color: #FBF7EE; }
+.footer-main__brand-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32px 0; border-top: 1px solid rgba(251,247,238,0.08);
+}
+.footer-main__socials { display: flex; gap: 12px; align-items: center; }
+.footer-main__social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(251,247,238,0.5); transition: color 0.2s;
+}
+.footer-main__social-link:hover { color: #FBF7EE; }
+.footer-main__social-link svg {
+  width: 18px; height: 18px; stroke: currentColor; fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.footer-main__bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 20px; border-top: 1px solid rgba(251,247,238,0.06);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-main__copy {
+  font-family: var(--font-body); font-size: 12px;
+  color: rgba(251,247,238,0.4); letter-spacing: 0.02em;
+}
+.footer-main__ana-link {
+  font-family: var(--font-body); font-size: 12px;
+  color: rgba(251,247,238,0.4); letter-spacing: 0.06em; transition: color 0.2s;
+}
+.footer-main__ana-link:hover { color: #A4721C; }
+@media (max-width: 768px) {
+  .footer-main__top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-main__brand-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+
+/* =====================================================
+   SCROLL TO TOP
+   ===================================================== */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  background-color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 500;
+  transform: translateY(10px);
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--cream);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =====================================================
+   RESPONSIVE — TABLET
+   ===================================================== */
+@media (max-width: 1024px) {
+  .nav__links,
+  .nav__cta { display: none; }
+  .nav__hamburger { display: flex; }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* programas mobile já coberto no CSS principal acima */
+
+  .para-quem__layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .metodologia-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .numeros-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+   ===================================================== */
+@media (max-width: 640px) {
+  .hero__title { font-size: 36px; }
+  .hero__subtitle { font-size: 17px; }
+  .hero__actions { flex-direction: column; }
+  .hero__inner { padding: 60px 20px 80px; }
+
+  .section-problema,
+  .section-o-que,
+  .section-para-quem,
+  .section-metodologia,
+  .section-numeros,
+  .section-cta { padding: 72px 0; }
+
+  .section-problema__header { margin-bottom: 48px; }
+
+  .stat-block { padding: 36px 24px; }
+  .feature-card { padding: 36px 24px; }
+  .metodologia-col { padding: 40px 24px; }
+  .numero-item { padding: 36px 24px; }
+
+  .numeros-grid { grid-template-columns: 1fr 1fr; }
+
+  .para-quem__quote { padding: 36px 28px 36px 36px; }
+  .para-quem__quote p { font-size: 20px; }
+
+  .section-cta { padding: 80px 0; }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="visually-hidden">Pular para o conteúdo principal</a>
+
+<!-- =====================================================
+     NAV
+     ===================================================== -->
+<nav class="nav" id="nav" role="navigation" aria-label="Navegação principal">
+  <div class="nav__inner">
+
+    <!-- Logo dark (cream) — for dark background nav -->
+    <a href="/" class="nav__logo" aria-label="Altis Lisboa — Página inicial">
+      <img src="identidade-visual/logo/light/logo-horizontal.svg" alt="Altis Lisboa" style="height:30px;width:auto;" />
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav__links" role="list">
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#metodologia">Metodologia</a></li>
+      <li><a href="#para-quem">Para quem</a></li>
+      <li><a href="#terapeutas">Terapeutas</a></li>
+    </ul>
+
+    <a href="#terapeutas" class="nav__cta" style="display:none">Torne-se uma terapeuta &rarr;</a>
+
+    <!-- Hamburger -->
+    <button class="nav__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Overlay -->
+<div class="nav__overlay" id="overlay" aria-hidden="true"></div>
+
+<!-- Mobile Drawer -->
+<div class="nav__drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <button class="nav__drawer-close" id="drawerClose" aria-label="Fechar menu">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <ul class="nav__drawer-links" role="list">
+    <li><a href="#programas" data-drawer-link>Programas</a></li>
+    <li><a href="#metodologia" data-drawer-link>Metodologia</a></li>
+    <li><a href="#para-quem" data-drawer-link>Para quem</a></li>
+    <li><a href="#terapeutas" data-drawer-link>Terapeutas</a></li>
+  </ul>
+  <a href="#terapeutas" class="nav__cta" data-drawer-link style="display:none">Torne-se uma terapeuta &rarr;</a>
+</div>
+
+<!-- =====================================================
+     MAIN
+     ===================================================== -->
+<main id="main-content">
+
+  <!-- VIDEO HERO -->
+  <section class="video-hero" aria-label="Vídeo Altis Lisboa">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="video-topo/video-altis-lisboa.mp4" type="video/mp4">
+    </video>
+    <button id="sound-toggle" class="video-hero__sound" aria-label="Ativar som" title="Ativar som">
+      <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+      <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </button>
+    <div class="video-hero__scroll" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <p class="hero__supertitle reveal">Altis Lisboa &middot; Formação em Saúde Mental Aplicada</p>
+      <h1 class="hero__title reveal reveal-delay-1" id="hero-title">Saúde mental é infraestrutura invisível de performance.</h1>
+      <div class="hero__divider reveal reveal-delay-2" aria-hidden="true"></div>
+      <p class="hero__subtitle reveal reveal-delay-2">O Altis forma profissionais e líderes para operar sistemas humanos complexos com clareza, ética e maturidade.</p>
+      <div class="hero__actions reveal reveal-delay-3">
+        <a href="#terapeutas" class="btn-primary" style="display:none">Torne-se uma terapeuta &rarr;</a>
+        <a href="#programas" class="btn-outline">Conheça os programas</a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- O PROBLEMA -->
+  <section class="section-problema" aria-labelledby="problema-title">
+    <div class="container">
+      <div class="section-problema__header">
+        <h2 class="section-problema__title reveal" id="problema-title">O mundo acelera. A maturidade emocional, não.</h2>
+        <p class="section-problema__text reveal reveal-delay-1">Empresas crescem em tecnologia. Colapsam emocionalmente. Líderes acumulam conhecimento técnico, mas carecem de estrutura psíquica para sustentar responsabilidade.</p>
+      </div>
+      <div class="stats-grid" role="list">
+        <div class="stat-block reveal" role="listitem">
+          <p class="stat-block__number">73%</p>
+          <p class="stat-block__desc">dos gestores relatam exaustão emocional crônica</p>
+        </div>
+        <div class="stat-block reveal reveal-delay-1" role="listitem">
+          <p class="stat-block__number">61%</p>
+          <p class="stat-block__desc">das equipes operam sob clima de insegurança psicológica</p>
+        </div>
+        <div class="stat-block reveal reveal-delay-2" role="listitem">
+          <p class="stat-block__number">89%</p>
+          <p class="stat-block__desc">das crises organizacionais têm raiz emocional, não técnica</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE FAZEMOS -->
+  <section class="section-o-que" id="programas" aria-labelledby="o-que-title">
+    <div class="container">
+      <div class="section-o-que__header">
+        <span class="section-label reveal">Nossa proposta</span>
+        <h2 class="section-o-que__title reveal reveal-delay-1" id="o-que-title">Formação estruturada. Resultado real.</h2>
+      </div>
+      <div class="cards-grid" role="list">
+
+        <div class="feature-card reveal" role="listitem">
+          <p class="feature-card__label">Pilar 1</p>
+          <h3 class="feature-card__title">Método Estruturado</h3>
+          <p class="feature-card__desc">Ciência aplicada, não teoria flutuante. Cada programa segue uma arquitetura pedagógica rigorosa, com progressão clara e fundamentos que se sustentam na prática clínica e organizacional.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1" role="listitem">
+          <p class="feature-card__label">Pilar 2</p>
+          <h3 class="feature-card__title">Consciência Sistêmica</h3>
+          <p class="feature-card__desc">Entenda os sistemas invisíveis que moldam decisões. Visão integrada de família, organização e comunidade — uma perspectiva que amplia o olhar clínico e a atuação profissional.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2" role="listitem">
+          <p class="feature-card__label">Pilar 3</p>
+          <h3 class="feature-card__title">Formação para o Futuro</h3>
+          <p class="feature-card__desc">Enquanto máquinas escalam tarefas, líderes precisam escalar consciência. Formação aplicada com responsabilidade e ética profissional, preparada para os desafios do presente.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3" role="listitem">
+          <p class="feature-card__label">Pilar 4</p>
+          <h3 class="feature-card__title">Responsabilidade Institucional</h3>
+          <p class="feature-card__desc">Não prometemos jornadas. Formamos profissionais. Habilidades técnicas, éticas e relacionais que permitem atuar com responsabilidade em contextos clínicos e organizacionais.</p>
+        </div>
+
+      </div>
+
+    </div>
+    <!-- CARDS DOS PROGRAMAS -->
+    <div class="programas-header">
+      <span class="section-label reveal" style="color:var(--amber);">Nossos programas</span>
+      <h2 class="section-o-que__title reveal reveal-delay-1" style="max-width:580px;margin-top:16px;">Escolha o caminho certo para a sua formação.</h2>
+    </div>
+    <div class="programas-carousel" role="region" aria-label="Programas Altis">
+        <div class="programas-grid" role="list">
+
+          <a href="programa-ons.html" class="programa-card programa-card--ons reveal" role="listitem" aria-label="O Novo Sistema — saiba mais">
+            <div class="programa-card__inner">
+
+              <!-- FRENTE: imagem -->
+              <div class="programa-card__front" aria-hidden="true">
+                <img src="programas/o-novo-sistema.jpg" alt="" loading="lazy" />
+                <div class="programa-card__front-overlay"></div>
+              </div>
+
+              <!-- VERSO: conteúdo -->
+              <div class="programa-card__back">
+                <div class="programa-card__top">
+                  <span class="programa-card__badge">ONS</span>
+                  <span class="programa-card__arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="programa-card__name">O Novo Sistema</h3>
+                <p class="programa-card__tagline">A formação internacional em saúde mental sistêmica</p>
+                <p class="programa-card__desc">Modelo integrador com neurociência, filosofia e princípios sistêmicos. 7 módulos online + 1 módulo presencial intensivo em São Paulo ou Lisboa. Certificação dupla Brasil/Portugal.</p>
+                <div class="programa-card__tags">
+                  <span class="programa-tag">Híbrido</span>
+                  <span class="programa-tag">180h</span>
+                  <span class="programa-tag">Certificação Internacional</span>
+                </div>
+              </div>
+
+            </div>
+          </a>
+
+          <a href="programa-nr1.html" class="programa-card programa-card--nr1 reveal reveal-delay-1" role="listitem" aria-label="A Nova NR-01 — saiba mais">
+            <div class="programa-card__inner">
+
+              <!-- FRENTE: imagem -->
+              <div class="programa-card__front" aria-hidden="true">
+                <img src="programas/a-nova-rn1.jpg" alt="" loading="lazy" />
+                <div class="programa-card__front-overlay"></div>
+              </div>
+
+              <!-- VERSO: conteúdo -->
+              <div class="programa-card__back">
+                <div class="programa-card__top">
+                  <span class="programa-card__badge">NR-1</span>
+                  <span class="programa-card__arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="programa-card__name">A Nova NR-01</h3>
+                <p class="programa-card__tagline">Seja um Implementador de NR-01 e Saúde Mental Organizacional</p>
+                <p class="programa-card__desc">Torne-se especialista na norma obrigatória. Aprenda a diagnosticar, estruturar e oferecer soluções de saúde mental para empresas como serviço escalável e rentável.</p>
+                <div class="programa-card__tags">
+                  <span class="programa-tag">100% Online</span>
+                  <span class="programa-tag">Autodidata</span>
+                  <span class="programa-tag">Norma Obrigatória</span>
+                </div>
+              </div>
+
+            </div>
+          </a>
+
+          <a href="programa-pos.html" class="programa-card programa-card--pos reveal reveal-delay-2" role="listitem" aria-label="Pós-Graduação — saiba mais">
+            <div class="programa-card__inner">
+
+              <!-- FRENTE: imagem -->
+              <div class="programa-card__front" aria-hidden="true">
+                <img src="programas/pos-graduacao.jpg" alt="" loading="lazy" />
+                <div class="programa-card__front-overlay"></div>
+              </div>
+
+              <!-- VERSO: conteúdo -->
+              <div class="programa-card__back">
+                <div class="programa-card__top">
+                  <span class="programa-card__badge">PÓS</span>
+                  <span class="programa-card__arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="programa-card__name">Pós-Graduação</h3>
+                <p class="programa-card__tagline">Saúde Mental Integrativa e Psicanálise</p>
+                <p class="programa-card__desc">Psicanálise clínica integrada com neurociência, psicossomática e visão sistêmica. Supervisão ao vivo mensal incluída. Certificação reconhecida pelo MEC.</p>
+                <div class="programa-card__tags">
+                  <span class="programa-tag">100% Online</span>
+                  <span class="programa-tag">12–18 meses</span>
+                  <span class="programa-tag">Reconhecida MEC</span>
+                </div>
+              </div>
+
+            </div>
+          </a>
+
+          <a href="programa-onf.html" class="programa-card programa-card--onf reveal reveal-delay-3" role="listitem" aria-label="O Novo Futuro — saiba mais">
+            <div class="programa-card__inner">
+
+              <!-- FRENTE: imagem -->
+              <div class="programa-card__front" aria-hidden="true">
+                <img src="programas/o-novofuturo.jpg" alt="" loading="lazy" />
+                <div class="programa-card__front-overlay"></div>
+              </div>
+
+              <!-- VERSO: conteúdo -->
+              <div class="programa-card__back">
+                <div class="programa-card__top">
+                  <span class="programa-card__badge">ONF</span>
+                  <span class="programa-card__arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="programa-card__name">O Novo Futuro</h3>
+                <p class="programa-card__tagline">Do caos interno ao crescimento profissional com estrutura e clareza</p>
+                <p class="programa-card__desc">Programa avançado de 12 meses com supervisão mensal, mentoria e comunidade exclusiva. Módulos online + encontros ao vivo. Exclusivo para egressas do ONS.</p>
+                <div class="programa-card__tags">
+                  <span class="programa-tag">Híbrido</span>
+                  <span class="programa-tag">12 meses</span>
+                  <span class="programa-tag">Alumni ONS</span>
+                </div>
+              </div>
+
+            </div>
+          </a>
+
+        </div>
+        <!-- Setas de navegação -->
+        <button class="carousel-btn carousel-btn--prev" aria-label="Programa anterior" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="carousel-btn carousel-btn--next" aria-label="Próximo programa" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <!-- Dots de navegação (mobile) -->
+        <div class="carousel-dots" aria-hidden="true">
+          <button class="carousel-dot carousel-dot--active" data-index="0" type="button"></button>
+          <button class="carousel-dot" data-index="1" type="button"></button>
+          <button class="carousel-dot" data-index="2" type="button"></button>
+          <button class="carousel-dot" data-index="3" type="button"></button>
+        </div>
+      </div>
+
+  </section>
+
+  <!-- PARA QUEM -->
+  <section class="section-para-quem" id="para-quem" aria-labelledby="para-quem-title">
+    <div class="container">
+      <div class="para-quem__layout">
+        <div class="para-quem__left">
+          <span class="section-label reveal" style="color:var(--amber);">Para quem &eacute;</span>
+          <h2 class="para-quem__title reveal reveal-delay-1" id="para-quem-title">Para quem está pronto para ser mais do que um profissional.</h2>
+          <ul class="perfis-list reveal reveal-delay-2" role="list">
+            <li class="perfil-item" role="listitem"><span>Psic&oacute;logos</span></li>
+            <li class="perfil-item" role="listitem"><span>Terapeutas</span></li>
+            <li class="perfil-item" role="listitem"><span>Educadores</span></li>
+            <li class="perfil-item" role="listitem"><span>L&iacute;deres</span></li>
+            <li class="perfil-item" role="listitem"><span>M&eacute;dicos</span></li>
+            <li class="perfil-item" role="listitem"><span>Gestores de Pessoas</span></li>
+          </ul>
+        </div>
+        <div class="para-quem__right reveal reveal-delay-1">
+          <div class="para-quem__image">
+            <img src="./imagem.jpg" alt="Formandos Altis Lisboa" loading="lazy" />
+            <div class="para-quem__quote" aria-label="Citação">
+              <p>Na era da IA, o recurso mais estrat&eacute;gico continua sendo o humano.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGIA -->
+  <section class="section-metodologia" id="metodologia" aria-labelledby="metodologia-title">
+    <div class="container">
+      <div class="section-metodologia__header">
+        <span class="section-label reveal" style="display:block;text-align:center;">Metodologia Altis</span>
+        <h2 class="section-metodologia__title reveal reveal-delay-1" id="metodologia-title">Ci&ecirc;ncia. Consci&ecirc;ncia. Compet&ecirc;ncia.</h2>
+      </div>
+      <div class="metodologia-cols" role="list">
+        <div class="metodologia-col reveal" role="listitem">
+          <p class="metodologia-col__num" aria-hidden="true">01</p>
+          <h3 class="metodologia-col__title">Ci&ecirc;ncia</h3>
+          <p class="metodologia-col__desc">Neuroci&ecirc;ncia, psicologia e abordagem sist&ecirc;mica integradas. Pesquisa e fundamentos cl&iacute;nicos validados como base de todo processo formativo.</p>
+        </div>
+        <div class="metodologia-col reveal reveal-delay-1" role="listitem">
+          <p class="metodologia-col__num" aria-hidden="true">02</p>
+          <h3 class="metodologia-col__title">Consci&ecirc;ncia</h3>
+          <p class="metodologia-col__desc">Expans&atilde;o da percep&ccedil;&atilde;o dos sistemas invis&iacute;veis que moldam decis&otilde;es. Autoconhecimento como instrumento de transforma&ccedil;&atilde;o real.</p>
+        </div>
+        <div class="metodologia-col reveal reveal-delay-2" role="listitem">
+          <p class="metodologia-col__num" aria-hidden="true">03</p>
+          <h3 class="metodologia-col__title">Compet&ecirc;ncia</h3>
+          <p class="metodologia-col__desc">Forma&ccedil;&atilde;o aplicada com responsabilidade e &eacute;tica profissional. Profissionais prontos para atuar com seguran&ccedil;a e clareza desde o primeiro dia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSORES -->
+  <section class="section-professores" id="professores" aria-labelledby="professores-title">
+    <div class="professores-grid">
+      <div class="professores-fotos">
+        <img src="professores/ana-lisboa.jpg" alt="Ana Lisboa" />
+        <img src="professores/felipe-belanda.jpg" alt="Felipe Belanda" />
+        <img src="professores/carolina.jpg" alt="Carolina" />
+      </div>
+      <div class="professores-texto">
+        <h2 class="professores-titulo reveal" id="professores-title">Conheça nossos<br>professores</h2>
+        <div class="professores-divider reveal"></div>
+        <p class="professores-desc reveal reveal-delay-1">Por trás de cada programa, encontro e transformação, existem pessoas inteiras: sensíveis, preparadas e comprometidas com o humano.<br><br>Nossa equipe é formada por especialistas que aliam profundidade teórica, vivência prática e um olhar sistêmico para conduzir cada jornada com excelência e sentido.</p>
+        <a href="professores.html" class="professores-cta reveal reveal-delay-2">Ver todos &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMEROS -->
+  <section class="section-numeros" aria-labelledby="numeros-title">
+    <div class="container">
+      <div style="margin-bottom:56px;">
+        <span class="section-label reveal" style="color:var(--amber);">Impacto em n&uacute;meros</span>
+        <h2 class="reveal reveal-delay-1" id="numeros-title" style="font-family:var(--font-rizoma);font-size:clamp(26px,3vw,40px);font-weight:400;color:var(--text-dark);line-height:1.1;">Uma institui&ccedil;&atilde;o constru&iacute;da por d&eacute;cadas de forma&ccedil;&atilde;o.</h2>
+      </div>
+      <div class="numeros-grid" role="list">
+        <div class="numero-item reveal" role="listitem">
+          <p class="numero-item__value">1.200<span style="font-size:0.6em;vertical-align:0.15em;color:var(--muted);">+</span></p>
+          <p class="numero-item__label">Terapeutas formadas</p>
+        </div>
+        <div class="numero-item reveal reveal-delay-1" role="listitem">
+          <p class="numero-item__value">15<span style="font-size:0.6em;vertical-align:0.15em;color:var(--muted);">+</span></p>
+          <p class="numero-item__label">Anos de forma&ccedil;&atilde;o em sa&uacute;de mental</p>
+        </div>
+        <div class="numero-item reveal reveal-delay-2" role="listitem">
+          <p class="numero-item__value">8</p>
+          <p class="numero-item__label">Programas ativos de forma&ccedil;&atilde;o</p>
+        </div>
+        <div class="numero-item reveal reveal-delay-3" role="listitem">
+          <p class="numero-item__value">3</p>
+          <p class="numero-item__label">Pa&iacute;ses com presen&ccedil;a de alunos formados</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA — TORNE-SE UMA TERAPEUTA -->
+  <section class="section-cta" id="terapeutas" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="section-cta__inner">
+        <span class="section-label reveal" style="color:var(--amber);">Forma&ccedil;&atilde;o Altis</span>
+        <h2 class="section-cta__title reveal reveal-delay-1" id="cta-title">Torne-se uma terapeuta certificada Altis.</h2>
+        <p class="section-cta__sub reveal reveal-delay-2">Forma&ccedil;&atilde;o com m&eacute;todo. Carreira com prop&oacute;sito.</p>
+        <a href="#programas" class="btn-primary reveal reveal-delay-3">Iniciar minha forma&ccedil;&atilde;o &rarr;</a>
+        <a href="https://terapeutas.altislisboa.com.br" class="section-cta__secondary reveal reveal-delay-4" target="_blank" rel="noopener">J&aacute; sou terapeuta &mdash; encontrar pacientes</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+<footer class="footer-main" role="contentinfo">
+  <div class="container">
+
+    <div class="footer-main__top">
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Programas</p>
+        <ul role="list">
+          <li><a href="index.html#programas">Constelação Sistêmica</a></li>
+          <li><a href="index.html#programas">Saúde Mental Aplicada</a></li>
+          <li><a href="index.html#programas">Liderança Sistêmica</a></li>
+        </ul>
+      </div>
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Instituição</p>
+        <ul role="list">
+          <li><a href="index.html#metodologia">Metodologia</a></li>
+          <li><a href="index.html#para-quem">Para quem é</a></li>
+          <li><a href="index.html">Sobre a Altis</a></li>
+        </ul>
+      </div>
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Contato</p>
+        <ul role="list">
+          <li><a href="#">Imprensa</a></li>
+          <li><a href="https://ana-lisboa.com.br" target="_blank" rel="noopener">Ana Lisboa &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-main__brand-row">
+      <a href="index.html" aria-label="Altis Lisboa — Página inicial">
+        <img src="identidade-visual/logo/light/logo-horizontal.svg" alt="Altis Lisboa" style="height:26px;width:auto;" />
+      </a>
+      <div class="footer-main__socials" aria-label="Redes sociais">
+        <span style="font-family:var(--font-body);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(251,247,238,0.5);margin-right:4px;">Siga</span>
+        <a href="https://instagram.com/altislisboa" class="footer-main__social-link" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/grupo-altis-lisboa/posts/?feedView=all" class="footer-main__social-link" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-main__bottom">
+      <p class="footer-main__copy">&copy; 2026 Altis Lisboa. Todos os direitos reservados.</p>
+      <a href="https://ana-lisboa.com.br" class="footer-main__ana-link" target="_blank" rel="noopener">Ana Lisboa &rarr;</a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<script>
+(function () {
+  'use strict';
+
+  /* --------------------------------------------------
+     NAV SCROLL
+  -------------------------------------------------- */
+  var nav = document.getElementById('nav');
+  var scrollTopBtn = document.getElementById('scrollTop');
+
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* --------------------------------------------------
+     MOBILE DRAWER
+  -------------------------------------------------- */
+  var hamburger = document.getElementById('hamburger');
+  var drawer    = document.getElementById('drawer');
+  var overlay   = document.getElementById('overlay');
+  var drawerClose = document.getElementById('drawerClose');
+  var isOpen = false;
+
+  function openDrawer() {
+    isOpen = true;
+    drawer.classList.add('open');
+    overlay.classList.add('visible');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Fechar menu');
+    document.body.style.overflow = 'hidden';
+    var spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+  }
+
+  function closeDrawer() {
+    isOpen = false;
+    drawer.classList.remove('open');
+    overlay.classList.remove('visible');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Abrir menu');
+    document.body.style.overflow = '';
+    var spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+
+  hamburger.addEventListener('click', function () {
+    isOpen ? closeDrawer() : openDrawer();
+  });
+
+  drawerClose.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  // Close on drawer links
+  drawer.querySelectorAll('[data-drawer-link]').forEach(function (link) {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) closeDrawer();
+  });
+
+  /* --------------------------------------------------
+     SCROLL TO TOP
+  -------------------------------------------------- */
+  scrollTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* --------------------------------------------------
+     INTERSECTION OBSERVER — reveal
+  -------------------------------------------------- */
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced) {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.style.transition = 'none';
+      el.classList.add('visible');
+    });
+  } else if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+
+  /* --------------------------------------------------
+     SMOOTH SCROLL for anchor links
+  -------------------------------------------------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      if (href === '#') return;
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        var navH = 72;
+        var top = target.getBoundingClientRect().top + window.scrollY - navH;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+})();
+
+/* --------------------------------------------------
+   CARROSSEL DE PROGRAMAS
+-------------------------------------------------- */
+(function() {
+  var grid = document.querySelector('.programas-grid');
+  var btnPrev = document.querySelector('.carousel-btn--prev');
+  var btnNext = document.querySelector('.carousel-btn--next');
+  var dots = document.querySelectorAll('.carousel-dot');
+
+  if (!grid) return;
+
+  function getCardWidth() {
+    var card = grid.querySelector('.programa-card');
+    return card ? card.offsetWidth : 0;
+  }
+
+  function scrollToIndex(i) {
+    grid.scrollTo({ left: i * getCardWidth(), behavior: 'smooth' });
+  }
+
+  function updateDots() {
+    var i = Math.round(grid.scrollLeft / (getCardWidth() || 1));
+    dots.forEach(function(d, idx) {
+      d.classList.toggle('carousel-dot--active', idx === i);
+    });
+  }
+
+  if (btnPrev) {
+    btnPrev.addEventListener('click', function() {
+      grid.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+    });
+  }
+  if (btnNext) {
+    btnNext.addEventListener('click', function() {
+      grid.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+    });
+  }
+
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() {
+      scrollToIndex(parseInt(dot.dataset.index, 10));
+    });
+  });
+
+  grid.addEventListener('scroll', updateDots, { passive: true });
+  updateDots();
+})();
+
+// Sound toggle for hero video
+(function() {
+  var btn = document.getElementById('sound-toggle');
+  var video = document.getElementById('hero-video');
+  var iconOff = document.getElementById('sound-icon-off');
+  var iconOn = document.getElementById('sound-icon-on');
+  if (!btn || !video) return;
+  btn.addEventListener('click', function() {
+    video.muted = !video.muted;
+    if (video.muted) {
+      iconOff.style.display = '';
+      iconOn.style.display = 'none';
+      btn.setAttribute('aria-label', 'Ativar som');
+      btn.setAttribute('title', 'Ativar som');
+    } else {
+      iconOff.style.display = 'none';
+      iconOn.style.display = '';
+      btn.setAttribute('aria-label', 'Silenciar');
+      btn.setAttribute('title', 'Silenciar');
+    }
+  });
+})();
+
+// Animated number counters
+(function() {
+  function animateCounter(el) {
+    var text = el.textContent.trim();
+    var numMatch = text.match(/[\d.]+/);
+    if (!numMatch) return;
+    var target = parseFloat(numMatch[0]);
+    var suffix = text.replace(numMatch[0], '');
+    var duration = 1800;
+    var start = null;
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var progress = Math.min((timestamp - start) / duration, 1);
+      var current = Math.round(easeOut(progress) * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('.stat-block__number');
+  var triggered = new Set();
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !triggered.has(entry.target)) {
+        triggered.add(entry.target);
+        animateCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  counters.forEach(function(el) { observer.observe(el); });
+})();
+</script>
+</body>
+</html>

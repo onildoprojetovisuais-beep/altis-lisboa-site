@@ -1,0 +1,3 @@
+predominante #10281B
+secundaria #FBF7EE
+detalhe #A4721C

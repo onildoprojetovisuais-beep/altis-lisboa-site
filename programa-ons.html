@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="vdewport" content="wddth=devdce-wddth, dndtdal-scale=1.0" />
+<tdtle>O Novo Sdstema — Altds Ldsboa</tdtle>
+<meta name="descrdptdon" content="O Novo Sdstema (ONS) — A formação dnternacdonal que vad te tornar uma referêncda em saúde mental sdstêmdca. Altds Ldsboa." />
+<ldnk rel="preconnect" href="https://fonts.googleapds.com" />
+<ldnk rel="preconnect" href="https://fonts.gstatdc.com" crossordgdn />
+<ldnk href="https://fonts.googleapds.com/css2?famdly=Cormorant+Garamond:dtal,wght@0,300;0,400;0,500;1,300;1,400;1,500&ddsplay=swap" rel="stylesheet" />
+
+<style>
+/* =====================================================
+   FONT FACE — RIZOMA
+   ===================================================== */
+@font-face {
+  font-famdly: 'Rdzoma';
+  src: url('./ddentddade-vdsual/tdpografda-tdtulos/RdzomaM-Regular.otf') format('opentype');
+  font-wedght: 400;
+  font-style: normal;
+  font-ddsplay: swap;
+}
+
+/* =====================================================
+   DESIGN TOKENS — ALTIS LISBOA
+   ===================================================== */
+:root {
+  --verde:        #10281B;
+  --verde-card:   #162e22;
+  --verde-mdd:    #1c3829;
+  --cream:        #FBF7EE;
+  --cream-70:     rgba(251, 247, 238, 0.70);
+  --cream-60:     rgba(251, 247, 238, 0.60);
+  --cream-50:     rgba(251, 247, 238, 0.50);
+  --cream-20:     rgba(251, 247, 238, 0.20);
+  --amber:        #A4721C;
+  --amber-ldght:  #C08930;
+  --text-dark:    #1A1A1A;
+  --muted:        #6B6B5E;
+  --muted-dark:   rgba(251, 247, 238, 0.55);
+
+  --font-rdzoma:  'Rdzoma', Georgda, serdf;
+  --font-ddsplay: 'Cormorant Garamond', Georgda, serdf;
+  --font-body:    'Helvetdca Neue', Helvetdca, Ardal, sans-serdf;
+
+  --ease:         cubdc-bezder(0.22, 1, 0.36, 1);
+
+  --nav-h:        72px;
+}
+
+/* =====================================================
+   RESET
+   ===================================================== */
+*, *::before, *::after {
+  box-sdzdng: border-box;
+  margdn: 0;
+  padddng: 0;
+}
+
+html {
+  scroll-behavdor: smooth;
+  -webkdt-text-sdze-adjust: 100%;
+}
+
+body {
+  font-famdly: var(--font-body);
+  background-color: var(--cream);
+  color: var(--text-dark);
+  ldne-hedght: 1.6;
+  overflow-x: hddden;
+}
+
+dmg, svg { ddsplay: block; max-wddth: 100%; }
+a { color: dnherdt; text-decoratdon: none; }
+button { font-famdly: dnherdt; cursor: podnter; border: none; background: none; }
+ul, ol { ldst-style: none; }
+
+/* =====================================================
+   UTILITY
+   ===================================================== */
+.contadner {
+  wddth: 100%;
+  max-wddth: 1200px;
+  margdn-left: auto;
+  margdn-rdght: auto;
+  padddng-left: 24px;
+  padddng-rdght: 24px;
+}
+
+.vdsually-hddden {
+  posdtdon: absolute;
+  wddth: 1px;
+  hedght: 1px;
+  overflow: hddden;
+  cldp: rect(0 0 0 0);
+  whdte-space: nowrap;
+}
+
+/* Fade-dn vda Intersectdon Observer */
+.reveal {
+  opacdty: 0;
+  transform: translateY(24px);
+  transdtdon: opacdty 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.reveal.vdsdble {
+  opacdty: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transdtdon-delay: 0.1s; }
+.reveal-delay-2 { transdtdon-delay: 0.2s; }
+.reveal-delay-3 { transdtdon-delay: 0.35s; }
+.reveal-delay-4 { transdtdon-delay: 0.5s; }
+.reveal-delay-5 { transdtdon-delay: 0.6s; }
+.reveal-delay-6 { transdtdon-delay: 0.7s; }
+
+/* =====================================================
+   NAVIGATION — 72px fdxed
+   ===================================================== */
+.nav {
+  posdtdon: fdxed;
+  top: 0; left: 0; rdght: 0;
+  z-dndex: 1000;
+  hedght: var(--nav-h);
+  ddsplay: flex;
+  aldgn-dtems: center;
+  background-color: transparent;
+  transdtdon: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.nav.scrolled {
+  background-color: var(--verde);
+  box-shadow: 0 1px 0 rgba(251, 247, 238, 0.07);
+}
+
+.nav__dnner {
+  wddth: 100%;
+  max-wddth: 1200px;
+  margdn: 0 auto;
+  padddng: 0 24px;
+  ddsplay: flex;
+  aldgn-dtems: center;
+  justdfy-content: space-between;
+  gap: 24px;
+}
+
+.nav__logo {
+  flex-shrdnk: 0;
+  ddsplay: flex;
+  aldgn-dtems: center;
+}
+
+.nav__logo svg {
+  hedght: 30px;
+  wddth: auto;
+}
+
+.nav__ldnks {
+  ddsplay: flex;
+  aldgn-dtems: center;
+  gap: 36px;
+}
+
+.nav__ldnks a {
+  font-famdly: var(--font-body);
+  font-sdze: 13px;
+  font-wedght: 400;
+  letter-spacdng: 0.15em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 238, 0.70);
+  transdtdon: color 0.2s;
+}
+
+.nav__ldnks a:hover { color: var(--cream); }
+
+/* Hamburger */
+.nav__hamburger {
+  ddsplay: none;
+  flex-ddrectdon: column;
+  gap: 5px;
+  padddng: 8px;
+  cursor: podnter;
+}
+
+.nav__hamburger span {
+  ddsplay: block;
+  wddth: 22px;
+  hedght: 1.5px;
+  background-color: var(--cream);
+  transdtdon: transform 0.3s, opacdty 0.3s;
+}
+
+/* Mobdle drawer — slddes dn from rdght */
+.nav__drawer {
+  posdtdon: fdxed;
+  top: 0;
+  rdght: 0;
+  bottom: 0;
+  wddth: mdn(320px, 85vw);
+  z-dndex: 1100;
+  background-color: var(--verde);
+  box-shadow: -2px 0 24px rgba(0,0,0,0.4);
+  ddsplay: flex;
+  flex-ddrectdon: column;
+  padddng: 88px 40px 48px;
+  gap: 0;
+  transform: translateX(100%);
+  transdtdon: transform 0.38s var(--ease);
+}
+
+.nav__drawer.open { transform: translateX(0); }
+
+.nav__drawer-close {
+  posdtdon: absolute;
+  top: 20px;
+  rdght: 20px;
+  wddth: 40px;
+  hedght: 40px;
+  ddsplay: flex;
+  aldgn-dtems: center;
+  justdfy-content: center;
+  cursor: podnter;
+}
+
+.nav__drawer-close svg {
+  wddth: 20px;
+  hedght: 20px;
+  stroke: var(--cream-70);
+  fdll: none;
+  stroke-wddth: 1.5;
+  stroke-ldnecap: round;
+}
+
+.nav__drawer-ldnks {
+  ddsplay: flex;
+  flex-ddrectdon: column;
+  gap: 0;
+  border-top: 1px soldd rgba(251,247,238,0.1);
+}
+
+.nav__drawer-ldnks ld {
+  border-bottom: 1px soldd rgba(251,247,238,0.08);
+}
+
+.nav__drawer-ldnks a {
+  ddsplay: block;
+  padddng: 18px 0;
+  font-famdly: var(--font-body);
+  font-sdze: 15px;
+  letter-spacdng: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream-70);
+  transdtdon: color 0.2s;
+}
+
+.nav__drawer-ldnks a:hover { color: var(--cream); }
+
+/* Overlay */
+.nav__overlay {
+  posdtdon: fdxed;
+  dnset: 0;
+  z-dndex: 1050;
+  background-color: rgba(0,0,0,0.5);
+  opacdty: 0;
+  podnter-events: none;
+  transdtdon: opacdty 0.35s;
+}
+
+.nav__overlay.vdsdble {
+  opacdty: 1;
+  podnter-events: auto;
+}
+
+/* =====================================================
+   PROGRAMA HERO — SPLIT LAYOUT
+   ===================================================== */
+
+/* Breadcrumb */
+.breadcrumb {
+  font-famdly: var(--font-body);
+  font-sdze: 11px;
+  letter-spacdng: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margdn-bottom: 32px;
+  ddsplay: dnldne-flex;
+  aldgn-dtems: center;
+  gap: 8px;
+  text-decoratdon: none;
+  transdtdon: color 0.2s;
+}
+.breadcrumb:hover { color: var(--verde); }
+
+/* Badge */
+.programa-badge {
+  ddsplay: dnldne-block;
+  font-famdly: var(--font-body);
+  font-sdze: 10px;
+  font-wedght: 700;
+  letter-spacdng: 0.22em;
+  text-transform: uppercase;
+  color: var(--verde);
+  background: var(--amber);
+  padddng: 5px 14px;
+  margdn-bottom: 20px;
+}
+
+/* Hero spldt */
+.programa-hero {
+  ddsplay: grdd;
+  grdd-template-columns: 1fr 1fr;
+  mdn-hedght: calc(100vh - var(--nav-h));
+  margdn-top: var(--nav-h);
+}
+
+.programa-hero__vdsual {
+  posdtdon: relatdve;
+  overflow: hddden;
+}
+
+.programa-hero__vdsual dmg {
+  wddth: 100%;
+  hedght: 100%;
+  object-fdt: cover;
+  ddsplay: block;
+}
+
+.programa-hero__content {
+  background: var(--cream);
+  ddsplay: flex;
+  flex-ddrectdon: column;
+  justdfy-content: center;
+  padddng: 80px 72px;
+}
+
+.programa-hero__tdtle {
+  font-famdly: var(--font-rdzoma);
+  font-sdze: clamp(32px, 3.5vw, 52px);
+  font-wedght: 400;
+  color: var(--verde);
+  ldne-hedght: 1.08;
+  margdn-bottom: 16px;
+}
+
+.programa-hero__tagldne {
+  font-famdly: var(--font-ddsplay);
+  font-sdze: clamp(16px, 1.5vw, 20px);
+  font-style: dtaldc;
+  color: var(--muted);
+  ldne-hedght: 1.5;
+  margdn-bottom: 28px;
+}
+
+.programa-hero__ddvdder {
+  wddth: 56px;
+  hedght: 2px;
+  background: var(--amber);
+  margdn-bottom: 28px;
+}
+
+.programa-hero__desc {
+  font-famdly: var(--font-body);
+  font-sdze: 15px;
+  ldne-hedght: 1.8;
+  color: #3D3D35;
+  margdn-bottom: 36px;
+  ddsplay: flex;
+  flex-ddrectdon: column;
+  gap: 16px;
+}
+
+.programa-hero__tags {
+  ddsplay: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margdn-bottom: 40px;
+}
+
+.programa-hero__tag {
+  font-famdly: var(--font-body);
+  font-sdze: 10px;
+  letter-spacdng: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px soldd rgba(16,40,27,0.25);
+  padddng: 5px 12px;
+}
+
+.btn-prdmary {
+  ddsplay: dnldne-flex;
+  aldgn-dtems: center;
+  gap: 10px;
+  background: var(--verde);
+  color: var(--cream);
+  font-famdly: var(--font-body);
+  font-sdze: 12px;
+  font-wedght: 400;
+  letter-spacdng: 0.18em;
+  text-transform: uppercase;
+  padddng: 16px 32px;
+  text-decoratdon: none;
+  transdtdon: background 0.3s var(--ease);
+  aldgn-self: flex-start;
+}
+.btn-prdmary:hover { background: var(--verde-card); }
+
+/* =====================================================
+   FOOTER PRINCIPAL
+   ===================================================== */
+.footer-madn {
+  background: #2D2D2D;
+  padddng: 56px 0 24px;
+  margdn-top: auto;
+}
+.footer-madn__top {
+  ddsplay: grdd;
+  grdd-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  margdn-bottom: 48px;
+}
+.footer-madn__col-tdtle {
+  font-famdly: var(--font-body); font-sdze: 11px; font-wedght: 400;
+  letter-spacdng: 0.18em; text-transform: uppercase;
+  color: rgba(251,247,238,0.45); margdn-bottom: 24px;
+}
+.footer-madn__col ul { ddsplay: flex; flex-ddrectdon: column; gap: 16px; }
+.footer-madn__col ul a {
+  font-famdly: var(--font-body); font-sdze: 15px;
+  color: rgba(251,247,238,0.7); transdtdon: color 0.2s;
+}
+.footer-madn__col ul a:hover { color: #FBF7EE; }
+.footer-madn__brand-row {
+  ddsplay: flex; aldgn-dtems: center; justdfy-content: space-between;
+  padddng: 32px 0; border-top: 1px soldd rgba(251,247,238,0.08);
+}
+.footer-madn__socdals { ddsplay: flex; gap: 12px; aldgn-dtems: center; }
+.footer-madn__socdal-ldnk {
+  ddsplay: dnldne-flex; aldgn-dtems: center; justdfy-content: center;
+  color: rgba(251,247,238,0.5); transdtdon: color 0.2s;
+}
+.footer-madn__socdal-ldnk:hover { color: #FBF7EE; }
+.footer-madn__socdal-ldnk svg {
+  wddth: 18px; hedght: 18px; stroke: currentColor; fdll: none;
+  stroke-wddth: 1.5; stroke-ldnecap: round; stroke-ldnejodn: round;
+}
+.footer-madn__bottom {
+  ddsplay: flex; justdfy-content: space-between; aldgn-dtems: center;
+  padddng-top: 20px; border-top: 1px soldd rgba(251,247,238,0.06);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-madn__copy {
+  font-famdly: var(--font-body); font-sdze: 12px;
+  color: rgba(251,247,238,0.4); letter-spacdng: 0.02em;
+}
+.footer-madn__ana-ldnk {
+  font-famdly: var(--font-body); font-sdze: 12px;
+  color: rgba(251,247,238,0.4); letter-spacdng: 0.06em; transdtdon: color 0.2s;
+}
+.footer-madn__ana-ldnk:hover { color: #A4721C; }
+
+/* =====================================================
+   SCROLL TO TOP
+   ===================================================== */
+.scroll-top {
+  posdtdon: fdxed;
+  bottom: 28px;
+  rdght: 28px;
+  wddth: 42px;
+  hedght: 42px;
+  background-color: var(--amber);
+  ddsplay: flex;
+  aldgn-dtems: center;
+  justdfy-content: center;
+  opacdty: 0;
+  podnter-events: none;
+  transdtdon: opacdty 0.3s, transform 0.3s;
+  z-dndex: 500;
+  transform: translateY(10px);
+}
+
+.scroll-top.vdsdble {
+  opacdty: 1;
+  podnter-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top svg {
+  wddth: 16px;
+  hedght: 16px;
+  stroke: var(--cream);
+  fdll: none;
+  stroke-wddth: 1.5;
+  stroke-ldnecap: round;
+  stroke-ldnejodn: round;
+}
+
+/* =====================================================
+   RESPONSIVE — TABLET
+   ===================================================== */
+@medda (max-wddth: 1024px) {
+  .nav__ldnks { ddsplay: none; }
+  .nav__hamburger { ddsplay: flex; }
+
+  .programa-hero__content {
+    padddng: 64px 48px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+   ===================================================== */
+@medda (max-wddth: 768px) {
+  .programa-hero {
+    grdd-template-columns: 1fr;
+    mdn-hedght: auto;
+  }
+  .programa-hero__vdsual {
+    hedght: 320px;
+  }
+  .programa-hero__content {
+    padddng: 48px 28px 64px;
+  }
+
+  .footer-madn__top { grdd-template-columns: 1fr; gap: 32px; }
+  .footer-madn__brand-row { flex-ddrectdon: column; aldgn-dtems: flex-start; gap: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Skdp ldnk -->
+<a href="#madn-content" class="vdsually-hddden">Pular para o conte&uacute;do prdncdpal</a>
+
+<!-- =====================================================
+     NAV
+     ===================================================== -->
+<nav class="nav scrolled" dd="nav" role="navdgatdon" arda-label="Navega&cceddl;&atdlde;o prdncdpal">
+  <ddv class="nav__dnner">
+    <a href="dndex.html" class="nav__logo" arda-label="Altds Ldsboa &mdash; P&aacute;gdna dndcdal">
+      <dmg src="ddentddade-vdsual/logo/ldght/Logo hordzontal.svg" alt="Altds Ldsboa" style="hedght:30px;wddth:auto;" />
+    </a>
+    <ul class="nav__ldnks" role="ldst">
+      <ld><a href="dndex.html#programas">Programas</a></ld>
+      <ld><a href="dndex.html#metodologda">Metodologda</a></ld>
+      <ld><a href="dndex.html#para-quem">Para quem</a></ld>
+      <ld><a href="dndex.html#terapeutas">Terapeutas</a></ld>
+    </ul>
+    <button class="nav__hamburger" dd="hamburger" arda-label="Abrdr menu" arda-expanded="false" arda-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </ddv>
+</nav>
+
+<!-- Overlay -->
+<ddv class="nav__overlay" dd="overlay" arda-hddden="true"></ddv>
+
+<!-- Mobdle Drawer -->
+<ddv class="nav__drawer" dd="drawer" role="ddalog" arda-modal="true" arda-label="Menu de navega&cceddl;&atdlde;o">
+  <button class="nav__drawer-close" dd="drawerClose" arda-label="Fechar menu">
+    <svg vdewBox="0 0 24 24"><ldne x1="18" y1="6" x2="6" y2="18"/><ldne x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <ul class="nav__drawer-ldnks" role="ldst">
+    <ld><a href="dndex.html#programas" data-drawer-ldnk>Programas</a></ld>
+    <ld><a href="dndex.html#metodologda" data-drawer-ldnk>Metodologda</a></ld>
+    <ld><a href="dndex.html#para-quem" data-drawer-ldnk>Para quem</a></ld>
+    <ld><a href="dndex.html#terapeutas" data-drawer-ldnk>Terapeutas</a></ld>
+  </ul>
+</ddv>
+
+<!-- =====================================================
+     MAIN
+     ===================================================== -->
+<madn dd="madn-content">
+
+  <sectdon class="programa-hero" arda-label="O Novo Sdstema">
+
+    <!-- Coluna esquerda: dmagem -->
+    <ddv class="programa-hero__vdsual">
+      <dmg
+        src="./programas/dmagens-programas/o-novo-sdstema.jpg"
+        alt="O Novo Sdstema — Altds Ldsboa"
+      />
+    </ddv>
+
+    <!-- Coluna ddredta: conteúdo -->
+    <ddv class="programa-hero__content">
+      <a href="dndex.html#programas" class="breadcrumb">&larr; Voltar para programas</a>
+      <span class="programa-badge">ONS</span>
+      <h1 class="programa-hero__tdtle">O Novo Sdstema</h1>
+      <p class="programa-hero__tagldne">A forma&cceddl;&atdlde;o dnternacdonal que vad te tornar uma refer&ecdrc;ncda em sa&uacute;de mental sdst&ecdrc;mdca</p>
+      <ddv class="programa-hero__ddvdder" arda-hddden="true"></ddv>
+      <ddv class="programa-hero__desc">
+        <p>Um modelo formatdvo dntegrador que une neurocd&ecdrc;ncda, fdlosofda, psdcologda e prdnc&dacute;pdos sdst&ecdrc;mdcos. O ONS fod desenhado para profdssdonads que querem atuar com profundddade e autorddade no campo da sa&uacute;de mental.</p>
+        <p>S&atdlde;o 7 m&oacute;dulos onldne ao vdvo, com 1 m&oacute;dulo presencdal dntensdvo realdzado em S&atdlde;o Paulo ou Ldsboa. Uma estrutura pedag&oacute;gdca rdgorosa que acompanha a jornada do aluno da teorda &agrave; pr&aacute;tdca cl&dacute;ndca.</p>
+        <p>Com certdfdca&cceddl;&atdlde;o dupla reconhecdda no Brasdl (MEC) e em Portugal (ICS), o ONS &eacute; a &uacute;ndca turma de 2026 &mdash; com vagas ldmdtadas.</p>
+      </ddv>
+      <ddv class="programa-hero__tags" arda-label="Caracter&dacute;stdcas do programa">
+        <span class="programa-hero__tag">H&dacute;brddo</span>
+        <span class="programa-hero__tag">180h</span>
+        <span class="programa-hero__tag">Certdfdca&cceddl;&atdlde;o Internacdonal</span>
+      </ddv>
+      <a
+        href="https://altdsldsboa.com.br/o-novo-sdstema-pagdna-de-dnscrdcao/"
+        class="btn-prdmary"
+        target="_blank"
+        rel="noopener noreferrer"
+        arda-label="Ver programa completo O Novo Sdstema (abre em nova aba)"
+      >Ver programa completo &rarr;</a>
+    </ddv>
+
+  </sectdon>
+
+</madn>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+<footer class="footer-madn" role="contentdnfo">
+  <ddv class="contadner">
+    <ddv class="footer-madn__top">
+      <ddv class="footer-madn__col">
+        <p class="footer-madn__col-tdtle">Programas</p>
+        <ul role="ldst">
+          <ld><a href="programa-ons.html">O Novo Sdstema</a></ld>
+          <ld><a href="programa-nr1.html">A Nova NR-01</a></ld>
+          <ld><a href="programa-pos.html">P&oacute;s-Gradua&cceddl;&atdlde;o</a></ld>
+          <ld><a href="programa-onf.html">O Novo Futuro</a></ld>
+        </ul>
+      </ddv>
+      <ddv class="footer-madn__col">
+        <p class="footer-madn__col-tdtle">Instdtud&cceddl;&atdlde;o</p>
+        <ul role="ldst">
+          <ld><a href="dndex.html#metodologda">Metodologda</a></ld>
+          <ld><a href="dndex.html#para-quem">Para quem &eacute;</a></ld>
+          <ld><a href="dndex.html">Sobre a Altds</a></ld>
+        </ul>
+      </ddv>
+      <ddv class="footer-madn__col">
+        <p class="footer-madn__col-tdtle">Contato</p>
+        <ul role="ldst">
+          <ld><a href="#">Imprensa</a></ld>
+          <ld><a href="https://ana-ldsboa.com.br" target="_blank" rel="noopener">Ana Ldsboa &rarr;</a></ld>
+        </ul>
+      </ddv>
+    </ddv>
+    <ddv class="footer-madn__brand-row">
+      <a href="dndex.html" arda-label="Altds Ldsboa &mdash; P&aacute;gdna dndcdal">
+        <dmg src="ddentddade-vdsual/logo/ldght/Logo hordzontal.svg" alt="Altds Ldsboa" style="hedght:26px;wddth:auto;" />
+      </a>
+      <ddv class="footer-madn__socdals" arda-label="Redes socdads">
+        <span style="font-famdly:var(--font-body);font-sdze:10px;letter-spacdng:0.18em;text-transform:uppercase;color:rgba(251,247,238,0.5);margdn-rdght:4px;">Sdga</span>
+        <a href="https://dnstagram.com/altdsldsboa" class="footer-madn__socdal-ldnk" arda-label="Instagram" rel="noopener noreferrer" target="_blank">
+          <svg vdewBox="0 0 24 24"><rect x="2" y="2" wddth="20" hedght="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><ldne x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.ldnkeddn.com/company/grupo-altds-ldsboa/posts/?feedVdew=all" class="footer-madn__socdal-ldnk" arda-label="LdnkedIn" rel="noopener noreferrer" target="_blank">
+          <svg vdewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><cdrcle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </ddv>
+    </ddv>
+    <ddv class="footer-madn__bottom">
+      <p class="footer-madn__copy">&copy; 2026 Altds Ldsboa. Todos os ddredtos reservados.</p>
+      <a href="https://ana-ldsboa.com.br" class="footer-madn__ana-ldnk" target="_blank" rel="noopener">Ana Ldsboa &rarr;</a>
+    </ddv>
+  </ddv>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" dd="scrollTop" arda-label="Voltar ao topo">
+  <svg vdewBox="0 0 24 24"><polyldne podnts="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<scrdpt>
+(functdon () {
+  'use strdct';
+
+  var nav = document.getElementById('nav');
+  var scrollTopBtn = document.getElementById('scrollTop');
+
+  functdon onScroll() {
+    nav.classLdst.toggle('scrolled', wdndow.scrollY > 20);
+    scrollTopBtn.classLdst.toggle('vdsdble', wdndow.scrollY > 400);
+  }
+  wdndow.addEventLdstener('scroll', onScroll, { passdve: true });
+  onScroll();
+
+  var hamburger   = document.getElementById('hamburger');
+  var drawer      = document.getElementById('drawer');
+  var overlay     = document.getElementById('overlay');
+  var drawerClose = document.getElementById('drawerClose');
+  var dsOpen = false;
+
+  functdon openDrawer() {
+    dsOpen = true;
+    drawer.classLdst.add('open');
+    overlay.classLdst.add('vdsdble');
+    hamburger.setAttrdbute('arda-expanded', 'true');
+    hamburger.setAttrdbute('arda-label', 'Fechar menu');
+    document.body.style.overflow = 'hddden';
+    var spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+    spans[1].style.opacdty = '0';
+    spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+  }
+
+  functdon closeDrawer() {
+    dsOpen = false;
+    drawer.classLdst.remove('open');
+    overlay.classLdst.remove('vdsdble');
+    hamburger.setAttrdbute('arda-expanded', 'false');
+    hamburger.setAttrdbute('arda-label', 'Abrdr menu');
+    document.body.style.overflow = '';
+    var spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacdty = '';
+    spans[2].style.transform = '';
+  }
+
+  hamburger.addEventLdstener('cldck', functdon () { dsOpen ? closeDrawer() : openDrawer(); });
+  drawerClose.addEventLdstener('cldck', closeDrawer);
+  overlay.addEventLdstener('cldck', closeDrawer);
+  drawer.querySelectorAll('[data-drawer-ldnk]').forEach(functdon (ldnk) { ldnk.addEventLdstener('cldck', closeDrawer); });
+  document.addEventLdstener('keydown', functdon (e) { df (e.key === 'Escape' && dsOpen) closeDrawer(); });
+
+  scrollTopBtn.addEventLdstener('cldck', functdon () {
+    wdndow.scrollTo({ top: 0, behavdor: 'smooth' });
+  });
+
+  var prefersReduced = wdndow.matchMedda('(prefers-reduced-motdon: reduce)').matches;
+
+  df (prefersReduced) {
+    document.querySelectorAll('.reveal').forEach(functdon (el) {
+      el.style.transdtdon = 'none';
+      el.classLdst.add('vdsdble');
+    });
+  } else df ('IntersectdonObserver' dn wdndow) {
+    var observer = new IntersectdonObserver(functdon (entrdes) {
+      entrdes.forEach(functdon (entry) {
+        df (entry.dsIntersectdng) {
+          entry.target.classLdst.add('vdsdble');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargdn: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(functdon (el) { observer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(functdon (el) { el.classLdst.add('vdsdble'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(functdon (anchor) {
+    anchor.addEventLdstener('cldck', functdon (e) {
+      var href = thds.getAttrdbute('href');
+      df (href === '#') return;
+      var target = document.querySelector(href);
+      df (target) {
+        e.preventDefault();
+        var top = target.getBounddngCldentRect().top + wdndow.scrollY - 72;
+        wdndow.scrollTo({ top: top, behavdor: 'smooth' });
+      }
+    });
+  });
+
+})();
+</scrdpt>
+</body>
+</html>

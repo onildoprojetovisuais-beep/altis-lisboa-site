@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dani Soares — Altis Lisboa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+@font-face {
+  font-family: 'Rizoma';
+  src: url('../identidade-visual/tipografia-titulos/RizomaM-Regular.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --verde: #10281B;
+  --cream: #FBF7EE;
+  --amber: #A4721C;
+  --muted: #6B6B5E;
+  --font-rizoma: 'Rizoma', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --nav-h: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--cream); color: #1A1A1A; line-height: 1.6; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h); display: flex; align-items: center;
+  background-color: var(--verde);
+  box-shadow: 0 1px 0 rgba(251,247,238,0.07);
+}
+.nav__inner {
+  width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav__logo { flex-shrink: 0; display: flex; align-items: center; }
+.nav__links { display: flex; align-items: center; gap: 36px; }
+.nav__links a {
+  font-family: var(--font-body); font-size: 13px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: rgba(251,247,238,0.70); transition: color 0.2s;
+}
+.nav__links a:hover { color: #FBF7EE; }
+@media (max-width: 1024px) { .nav__links { display: none; } }
+
+/* HERO */
+.bio-hero {
+  background-color: var(--verde);
+  padding: calc(var(--nav-h) + 4rem) 2rem 4rem;
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
+  min-height: 260px;
+}
+.bio-hero__seal {
+  width: 52px; height: 52px; opacity: 0.55; flex-shrink: 0;
+  filter: sepia(1) saturate(4) brightness(0.75) hue-rotate(-10deg);
+}
+.bio-hero__name {
+  font-family: var(--font-display); font-weight: 400; font-style: italic;
+  font-size: clamp(2.5rem, 6vw, 5rem); color: var(--amber);
+  line-height: 1.1; text-align: center;
+}
+@media (max-width: 640px) {
+  .bio-hero__seal { display: none; }
+}
+
+/* CONTENT */
+.bio-content { background: var(--cream); padding: 5rem 1.5rem; }
+.bio-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start;
+}
+.bio-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top; display: block; }
+.bio-name-heading {
+  font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: #1A1A1A;
+  margin-bottom: 12px;
+}
+.bio-divider {
+  width: 56px; height: 1.5px; background: #1A1A1A; margin-bottom: 28px;
+}
+.bio-title {
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 400;
+  color: #1A1A1A; margin-bottom: 4px;
+}
+.bio-roles {
+  font-family: var(--font-body); font-size: 0.8125rem; color: var(--muted);
+  margin-bottom: 24px;
+}
+.bio-body p {
+  font-family: var(--font-body); font-size: 0.9375rem; color: #333;
+  line-height: 1.75; margin-bottom: 16px;
+}
+@media (max-width: 768px) {
+  .bio-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* QUOTE */
+.bio-quote {
+  background: var(--cream); padding: 3.5rem 2rem;
+  text-align: center; border-top: 1px solid rgba(16,40,27,0.08);
+}
+.bio-quote__text {
+  font-family: var(--font-display); font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-style: italic; font-weight: 400; color: var(--verde);
+  max-width: 760px; margin: 0 auto; line-height: 1.5;
+}
+
+/* LAYOUT FLEX */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.page-main { flex: 1; }
+
+/* CONTAINER */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* FOOTER PRINCIPAL */
+.footer-main {
+  background: #2D2D2D;
+  padding: 56px 0 24px;
+  margin-top: auto;
+}
+.footer-main__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-main__col-title {
+  font-family: var(--font-body); font-size: 11px; font-weight: 400;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(251,247,238,0.45); margin-bottom: 24px;
+}
+.footer-main__col ul { display: flex; flex-direction: column; gap: 16px; }
+.footer-main__col ul a {
+  font-family: var(--font-body); font-size: 15px;
+  color: rgba(251,247,238,0.7); transition: color 0.2s;
+}
+.footer-main__col ul a:hover { color: #FBF7EE; }
+.footer-main__brand-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32px 0; border-top: 1px solid rgba(251,247,238,0.08);
+}
+.footer-main__socials { display: flex; gap: 12px; align-items: center; }
+.footer-main__social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(251,247,238,0.5); transition: color 0.2s;
+}
+.footer-main__social-link:hover { color: #FBF7EE; }
+.footer-main__social-link svg {
+  width: 18px; height: 18px; stroke: currentColor; fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.footer-main__bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 20px; border-top: 1px solid rgba(251,247,238,0.06);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-main__copy {
+  font-family: var(--font-body); font-size: 12px;
+  color: rgba(251,247,238,0.4); letter-spacing: 0.02em;
+}
+.footer-main__ana-link {
+  font-family: var(--font-body); font-size: 12px;
+  color: rgba(251,247,238,0.4); letter-spacing: 0.06em; transition: color 0.2s;
+}
+.footer-main__ana-link:hover { color: #A4721C; }
+@media (max-width: 768px) {
+  .footer-main__top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-main__brand-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+
+/* FOOTER MARCA */
+.bio-footer {
+  background: var(--cream); padding: 3rem 2rem 4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  border-top: 1px solid rgba(16,40,27,0.06);
+}
+.bio-footer__seal { width: 56px; height: 56px; }
+.bio-footer__logo { height: 20px; width: auto; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo" aria-label="Altis Lisboa">
+      <img src="../identidade-visual/logo/light/logo-horizontal.svg" alt="Altis Lisboa" style="height:30px;width:auto;" />
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="../index.html#programas">Programas</a></li>
+      <li><a href="../index.html#metodologia">Metodologia</a></li>
+      <li><a href="../index.html#para-quem">Para quem</a></li>
+      <li><a href="../professores.html">Corpo Docente</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-main">
+
+<section class="bio-hero">
+  <img src="../identidade-visual/logo/light/reducao.svg" alt="" class="bio-hero__seal" />
+  <h1 class="bio-hero__name">Dani Soares</h1>
+  <img src="../identidade-visual/logo/light/reducao.svg" alt="" class="bio-hero__seal" />
+</section>
+
+<section class="bio-content">
+  <div class="bio-grid">
+    <div class="bio-photo">
+      <img src="fotosinternas/dani.jpg" alt="Dani Soares" />
+    </div>
+    <div class="bio-text">
+      <h2 class="bio-name-heading">DANI SOARES</h2>
+      <div class="bio-divider"></div>
+      <h3 class="bio-title">Especialista em Marketing &amp; Branding</h3>
+      <p class="bio-roles">Professora | Palestrante | Mentora de Mulheres</p>
+      <div class="bio-body">
+        <p>Com mais de 17 anos de experiência em comunicação, Dani Soares é especialista em marketing, branding e posicionamento estratégico com alma. Formada em Publicidade e Propaganda pela PUCRS, já atuou em grandes agências do RS e, desde 2016, lidera a Soares Comunicação — empresa que une marketing, educação e propósito.</p>
+        <p>Criadora do método exclusivo de Marca Pessoal Sistêmica e da Triangulação Arquetípica, Dani ensina profissionais a transformarem sua história de vida em um diferencial estratégico no digital. Já impactou mais de 7 mil mulheres com suas mentorias, palestras e aulas.</p>
+        <p>Hoje, é professora universitária e referência em posicionamento de alto valor para marcas e pessoas. Sua missão é clara: ajudar empresárias a se destacarem com essência, verdade e visão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bio-quote">
+  <p class="bio-quote__text">Porque uma marca forte começa de dentro pra fora.</p>
+</section>
+
+<footer class="bio-footer">
+  <img src="../identidade-visual/logo/dark/reducao.svg" alt="" class="bio-footer__seal" />
+  <img src="../identidade-visual/logo/dark/logo-horizontal.svg" alt="Altis Lisboa" class="bio-footer__logo" />
+</footer>
+
+</div>
+
+<footer class="footer-main" role="contentinfo">
+  <div class="container">
+    <div class="footer-main__top">
+
+      <div class="footer-main__brand">
+        <a href="../index.html" aria-label="Altis Lisboa — Página inicial">
+          <img src="../identidade-visual/logo/light/logo-horizontal.svg" alt="Altis Lisboa" style="height:26px;width:auto;" />
+        </a>
+        <div class="footer-main__socials" aria-label="Redes sociais">
+          <span style="font-family:var(--font-body);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(251,247,238,0.5);margin-right:4px;">Siga</span>
+          <a href="https://instagram.com/altislisboa" class="footer-main__social-link" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/grupo-altis-lisboa/posts/?feedView=all" class="footer-main__social-link" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Programas</p>
+        <ul role="list">
+          <li><a href="../index.html#programas">Constelação Sistêmica</a></li>
+          <li><a href="../index.html#programas">Saúde Mental Aplicada</a></li>
+          <li><a href="../index.html#programas">Liderança Sistêmica</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Instituição</p>
+        <ul role="list">
+          <li><a href="../index.html#metodologia">Metodologia</a></li>
+          <li><a href="../index.html#para-quem">Para quem é</a></li>
+          <li><a href="../index.html">Sobre a Altis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-main__col">
+        <p class="footer-main__col-title">Contato</p>
+        <ul role="list">
+          <li><a href="#">Imprensa</a></li>
+          <li><a href="https://ana-lisboa.com.br" target="_blank" rel="noopener">Ana Lisboa &rarr;</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-main__bottom">
+      <p class="footer-main__copy">&copy; 2026 Altis Lisboa. Todos os direitos reservados.</p>
+      <a href="https://ana-lisboa.com.br" class="footer-main__ana-link" target="_blank" rel="noopener">Ana Lisboa &rarr;</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
